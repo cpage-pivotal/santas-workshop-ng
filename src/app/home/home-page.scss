@@ -1,0 +1,39 @@
+.lede {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.tile {
+  text-decoration: none;
+  color: inherit;
+}
+
+mat-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+}
+
+.figure {
+  font: var(--mat-sys-display-medium);
+}
+
+.label {
+  font: var(--mat-sys-label-large);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.nice .figure {
+  color: var(--mat-sys-tertiary);
+}
+
+.naughty .figure {
+  color: var(--mat-sys-error);
+}

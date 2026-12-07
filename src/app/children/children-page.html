@@ -1,0 +1,17 @@
+<h1>The list</h1>
+<table mat-table [dataSource]="children()">
+  <ng-container matColumnDef="name">
+    <th mat-header-cell *matHeaderCellDef>Name</th>
+    <td mat-cell *matCellDef="let child"><a [routerLink]="['/children', child.id]">{{ child.name }}</a></td>
+  </ng-container>
+  <ng-container matColumnDef="city">
+    <th mat-header-cell *matHeaderCellDef>City</th>
+    <td mat-cell *matCellDef="let child">{{ child.city }}</td>
+  </ng-container>
+  <ng-container matColumnDef="standing">
+    <th mat-header-cell *matHeaderCellDef>Standing</th>
+    <td mat-cell *matCellDef="let child"><app-standing-badge [standing]="child.standing" /></td>
+  </ng-container>
+  <tr mat-header-row *matHeaderRowDef="columns"></tr>
+  <tr mat-row *matRowDef="let row; columns: columns"></tr>
+</table>

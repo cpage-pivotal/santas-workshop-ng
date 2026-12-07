@@ -1,0 +1,36 @@
+<h1>Welcome to the workshop</h1>
+<p class="lede">The elves' view of the season: who's on the list, what they wished for, and what's on the shelves.</p>
+<section class="tiles">
+  <a class="tile nice" routerLink="/children">
+    <mat-card appearance="outlined">
+      <mat-card-content>
+        <span class="figure">{{ summary().nice }}</span>
+        <span class="label">nice</span>
+      </mat-card-content>
+    </mat-card>
+  </a>
+  <a class="tile naughty" routerLink="/children">
+    <mat-card appearance="outlined">
+      <mat-card-content>
+        <span class="figure">{{ summary().naughty }}</span>
+        <span class="label">naughty</span>
+      </mat-card-content>
+    </mat-card>
+  </a>
+  <div class="tile">
+    <mat-card appearance="outlined">
+      <mat-card-content>
+        <span class="figure">{{ summary().wishes }}</span>
+        <span class="label">wishes</span>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <a class="tile" routerLink="/toys">
+    <mat-card appearance="outlined">
+      <mat-card-content>
+        <span class="figure">{{ summary().toys }}</span>
+        <span class="label">toys in the catalog</span>
+      </mat-card-content>
+    </mat-card>
+  </a>
+</section>

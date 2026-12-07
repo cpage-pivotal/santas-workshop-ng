@@ -1,0 +1,31 @@
+@use '@angular/material' as mat;
+
+mat-toolbar {
+  @include mat.toolbar-overrides((
+    container-background-color: var(--mat-sys-primary),
+    container-text-color: var(--mat-sys-on-primary),
+  ));
+  gap: 1rem;
+}
+
+.brand {
+  font: var(--mat-sys-title-large);
+  color: inherit;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+nav a.active {
+  @include mat.toolbar-overrides((container-text-color: var(--mat-sys-on-primary-container)));
+  background: var(--mat-sys-primary-container);
+}
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}

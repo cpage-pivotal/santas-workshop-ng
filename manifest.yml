@@ -1,0 +1,20 @@
+# How the team runs Santa's Workshop on Cloud Foundry:
+#
+#   cf push
+#
+# The Node.js buildpack installs the dependencies, runs `npm run heroku-postbuild` (ng build), then starts
+# `npm start`: server/main.mjs, an Express server for dist/santas-workshop-ng/browser on $PORT. The Angular
+# build needs about a gigabyte at staging. The app keeps its data in the page, from seed data, and needs no
+# bound services.
+#
+# NPM_CONFIG_PRODUCTION is off so staging installs the dev dependencies too: ng build comes from them.
+applications:
+  - name: santas-workshop-ng
+    memory: 1G
+    disk_quota: 1G
+    instances: 1
+    buildpacks:
+      - nodejs_buildpack
+    random-route: true
+    env:
+      NPM_CONFIG_PRODUCTION: "false"
